@@ -59,8 +59,14 @@ endmacro()
 
 ecl_add_utility(hex)
 ecl_add_utility(serial)
-ecl_add_utility(socket_client)
-ecl_add_utility(socket_server)
+# ecl_devices gates its socket classes on "#if defined(ECL_IS_POSIX)" and then "#ifndef
+# ECL_IS_APPLE", so SocketClient and SocketServer do not exist on macOS. These two demos use them
+# unconditionally and fail there with "no type named 'SocketClient' in namespace 'ecl'"; gate them
+# the same way the header gates the class.
+if(NOT APPLE)
+  ecl_add_utility(socket_client)
+  ecl_add_utility(socket_server)
+endif()
 ecl_add_global_utility(process_statistics)
 ecl_add_global_utility(quaternion2yaw)
 ecl_add_global_utility(yaw2quaternion)

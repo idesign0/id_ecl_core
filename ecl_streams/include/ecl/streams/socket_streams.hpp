@@ -14,7 +14,13 @@
 #ifndef ECL_STREAMS_SOCKET_STREAMS_HPP_
 #define ECL_STREAMS_SOCKET_STREAMS_HPP_
 
-#ifdef ECL_IS_POSIX
+// ecl/devices/socket.hpp declares SocketClient and SocketServer under
+//   #if defined(ECL_IS_POSIX)
+//     #ifndef ECL_IS_APPLE
+// so they do not exist on macOS, while this header only asked for ECL_IS_POSIX -- which
+// macOS is. Every consumer of <ecl/streams.hpp> then failed with "use of undeclared
+// identifier 'SocketClient'". Match the guard of the classes being wrapped.
+#if defined(ECL_IS_POSIX) && !defined(ECL_IS_APPLE)
 
 /*****************************************************************************
 ** Includes
