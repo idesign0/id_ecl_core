@@ -27,7 +27,7 @@ find_package(ecl_geometry REQUIRED)
 ##############################################################################
 
 ament_package_xml()
-ecl_enable_cxx14_compiler()
+ecl_enable_cxx17_compiler()
 ecl_enable_cxx_warnings()
 
 ##############################################################################
